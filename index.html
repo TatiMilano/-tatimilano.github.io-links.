@@ -35,6 +35,8 @@ var CONFIG = {
   jornada_pix: "R$ 150",                     /* valor por sessão no Pix */
   jornada_link: "R$ 160",                    /* valor por sessão no link de pagamento */
   leitura_pix: "R$ 150",                     /* leitura oracular no Pix */
+  previsao_pix: "R$ 107",                    /* previsões 2027 (só em dezembro) */
+  previsao_link: "https://linkarcano.com/tati-milano",  /* página de pedido das previsões */
 
   /* ---------- CHAMADA DO TESTE ---------- */
   chamada_teste: "Faça o teste e receba um direcionamento para o momento que você vive.",
@@ -129,9 +131,11 @@ header h1{font-size:clamp(2.1rem,9vw,2.7rem)}
 .tagline+.tagline{color:var(--muted);font-size:1.02rem;font-weight:400;letter-spacing:.04em}
 .cta-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
 header .cta-row{justify-content:center}
-nav.menu{display:flex;gap:.4rem .9rem;flex-wrap:wrap;justify-content:center;margin:1.6rem 0 0;padding:.9rem 0;border-top:1px solid var(--line);font-size:.9rem}
+nav.menu{display:flex;gap:.3rem .7rem;flex-wrap:wrap;justify-content:center;align-items:center;margin:1.4rem 0 0;padding:.7rem 0;border-top:1px solid var(--line);font-size:.84rem}
 nav.menu a{text-decoration:none;color:var(--ink);font-weight:500}
 nav.menu a:hover{color:var(--terra)}
+nav.menu a.agendar{color:var(--terra);font-weight:700}
+nav.menu a.agendar:hover{filter:brightness(.9)}
 
 .redes-t{margin:1.8rem 0 .2rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .redes{margin-top:.6rem}
@@ -143,6 +147,20 @@ nav.menu a:hover{color:var(--terra)}
 .btn{display:inline-block;background:var(--terra);color:var(--on-accent);text-decoration:none;font:inherit;font-weight:600;padding:.85rem 1.5rem;border-radius:999px;border:0;cursor:pointer;line-height:1.3}
 .btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
 
+
+/* previsões 2027 */
+.btn.verde{background:var(--green);color:var(--on-accent);border:0}
+.btn.verde:hover{filter:brightness(.92)}
+#previsoes{margin-top:1.6rem;padding-top:0;border-top:0}
+.prev{background:var(--surface);border:2px solid var(--terra);border-radius:16px;padding:1.5rem 1.4rem}
+.prev .eyebrow{margin-bottom:.5rem}
+.prev h2{margin-bottom:.8rem}
+.prev p{font-size:1rem}
+.prev .val{font-family:var(--display);font-size:1.55rem;line-height:1.25;color:var(--terra);margin:.2rem 0 .2rem}
+.prev small{display:block;color:var(--muted);font-size:.92rem;margin-bottom:1rem}
+#previsoes .depo{margin-top:1.2rem}
+#previsoes .depo p{font-style:italic}
+#previsoes .depo p.q{font-style:normal}
 /* seções */
 section{padding-block:2.2rem 0;border-top:1px solid var(--line);margin-top:1.8rem}
 #jornada,#relatos{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);padding-bottom:2.4rem;border-top:0}
@@ -257,6 +275,13 @@ footer{border-top:1px solid var(--line);margin-top:2.2rem;padding-top:2.2rem}
 .num{margin:.8rem 0 0;color:var(--muted);font-size:.95rem}
 .erro{background:#fff3cd;color:#5a4300;border:1px solid #e0c36a;border-radius:10px;padding:.9rem 1rem;margin:1rem 0;font-size:.95rem}
 .social{margin-top:1.4rem;font-size:.95rem;color:var(--muted)}
+
+#participacoes .part{margin-top:1.2rem}
+#participacoes .part-quem{font-size:.85rem;letter-spacing:.04em;margin:0 0 .3rem;opacity:.8}
+#participacoes .part h3{margin:.1rem 0 .4rem}
+#participacoes .part-data{font-size:.9rem;opacity:.8;margin:0 0 .9rem}
+#participacoes .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin-bottom:1rem}
+#participacoes .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -270,20 +295,39 @@ footer{border-top:1px solid var(--line);margin-top:2.2rem;padding-top:2.2rem}
   <p class="tagline">Oraculista</p>
   <div class="cta-row">
     <a class="btn" href="#teste">Fazer o teste</a>
+    <a class="btn verde" href="#previsoes">Previsões 2027</a>
     <a class="btn ghost" data-wa href="https://wa.me/5511966267673" rel="noopener">Chamar no WhatsApp</a>
   </div>
   <nav class="menu" aria-label="Menu da página">
     <a href="#jornada">Jornada</a>
     <a href="#leitura">Oráculos</a>
     <a href="#relatos">Relatos</a>
+    <a href="#participacoes">Participações</a>
     <a href="#duvidas">Dúvidas</a>
-    <a href="#contato">Agendar</a>
+    <a class="agendar" href="https://linkarcano.com/tati-milano" target="_blank" rel="noopener">Agendar</a>
   </nav>
 </header>
 <div id="erro-config" class="erro" hidden>A área de configuração, no começo do arquivo, tem alguma aspas ou vírgula faltando. Volte e confira o que foi editado por último.</div>
 
+<!-- ============ PREVISÕES 2027 ============ -->
+<section class="first" id="previsoes">
+  <div class="prev">
+    <div class="eyebrow">Só em dezembro</div>
+    <h2>Previsões <em>2027</em></h2>
+    <p>Antes de o ano virar, que tal olhar para o que vem por aí? Eu tiro a carta que vai te representar no ano de 2027 e, a partir dela, vejo as previsões de cada área da sua vida: projetos, saúde, família, relacionamentos, finanças e espiritualidade. No fim do jogo, deixo uma orientação sobre o desafio que você precisa olhar com mais atenção em 2027.</p>
+    <p>Você recebe a foto do jogo e o áudio com a minha leitura.</p>
+    <div class="val"><span data-c="previsao_pix">R$ 107</span></div>
+    <small>Pagamento somente no Pix. Vagas limitadas por semana.</small>
+    <div class="cta-row"><a class="btn verde" id="btn-previsao" href="https://linkarcano.com/tati-milano" target="_blank" rel="noopener">Quero a minha previsão</a></div>
+  </div>
+  <blockquote class="depo" style="margin-inline:0">
+    <p>“Tati Milano é uma exímia oraculista que de fato se preocupa com seus consulentes. Suas previsões são sempre muito assertivas. Ela tem um perfil amoroso, mas firme, muita objetividade e conselhos sempre excelentes. Façam um jogo de previsões para 2027 e não vão se arrepender. Eu fiz e adorei!”</p>
+    <p class="q">Pai Márcio Lima</p>
+  </blockquote>
+</section>
+
 <!-- ============ COMO NASCEU A JORNADA ============ -->
-<section class="first" id="historia">
+<section id="historia">
   <div class="eyebrow">Como nasceu a Jornada do Sentir</div>
   <div class="cta-row irvalores topo"><a class="btn" href="#valores-jornada">Ir direto para os valores da Jornada</a></div>
   <p class="lede">Vou te contar essa história, porque ela explica tudo o que eu faço.</p>
@@ -473,6 +517,19 @@ footer{border-top:1px solid var(--line);margin-top:2.2rem;padding-top:2.2rem}
   <a class="btn ghost" data-wa-dep href="https://wa.me/5511966267673" rel="noopener">Enviar meu depoimento</a>
 </section>
 
+<!-- ============ PARTICIPAÇÕES ============ -->
+<section id="participacoes">
+  <h2>Minhas <em>participações</em></h2>
+  <p>Conversas para as quais fui convidada a falar do meu trabalho.</p>
+  <div class="part">
+    <p class="part-quem">Podcast Caminhos Abertos, com Pai Márcio Lima</p>
+    <h3>Baralho Cigano: oráculo e autoconhecimento | Bruxa Tatiane Milano, Caminhos Abertos</h3>
+    <p class="part-data">Ao vivo, em 13 de novembro de 2026</p>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/tB5wO7IHikU" title="Baralho Cigano: oráculo e autoconhecimento | Bruxa Tatiane Milano, Caminhos Abertos" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <a class="btn ghost" href="https://www.youtube.com/live/tB5wO7IHikU" target="_blank" rel="noopener">Assistir no YouTube</a>
+  </div>
+</section>
+
 <!-- ============ DÚVIDAS ============ -->
 <section id="duvidas" class="faq">
   <h2>Perguntas <em>frequentes</em></h2>
@@ -486,7 +543,7 @@ footer{border-top:1px solid var(--line);margin-top:2.2rem;padding-top:2.2rem}
   <div class="cta-row"><a class="btn" data-wa href="https://wa.me/5511966267673" rel="noopener">Chamar no WhatsApp</a></div>
   <p class="num">WhatsApp: <span data-c="whatsapp_exibido">(11) 96626-7673</span></p>
   <p class="redes-t">Me acompanhe também</p>
-  <div class="cta-row redes"><a class="btn ghost" href="https://www.instagram.com/tatiane.milano/" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://www.tiktok.com/@tati.milano3" target="_blank" rel="noopener">TikTok</a></div>
+  <div class="cta-row redes"><a class="btn ghost" href="https://www.instagram.com/tatiane.milano/" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://www.tiktok.com/@tatiane.milano" target="_blank" rel="noopener">TikTok</a></div>
   <div class="note">Não dou diagnósticos, não curo e não trato transtornos psicológicos. Não substituo psicólogo, psiquiatra ou médico, e quando o sofrimento pede esse acompanhamento, eu encaminho.</div>
 
   <details class="small">
@@ -521,6 +578,9 @@ footer{border-top:1px solid var(--line);margin-top:2.2rem;padding-top:2.2rem}
   Array.prototype.forEach.call(document.querySelectorAll('[data-c]'),function(el){
     var k=el.getAttribute('data-c'); if(C[k]!==undefined) el.textContent=C[k];
   });
+
+  /* previsões */
+  var bp=$('btn-previsao'); if(bp&&C.previsao_link) bp.href=C.previsao_link;
 
   /* WhatsApp */
   function wa(msg){ var u='https://wa.me/'+C.whatsapp; return msg?u+'?text='+encodeURIComponent(msg):u; }
